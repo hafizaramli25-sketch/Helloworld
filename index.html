@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Test WebSocket</title>
+</head>
+<body>
+
+<h2 id="status">CONNECTING...</h2>
+
+<script>
+const status = document.getElementById("status");
+
+const ws = new WebSocket(
+  "wss://orange-firefly-ea36.hafizaramli25.workers.dev"
+);
+
+ws.onopen = () => {
+  status.innerText = "CONNECTED TO SERVER";
+  ws.send("halo dari github pages");
+};
+
+ws.onmessage = e => {
+  status.innerText = "SERVER REPLY: " + e.data;
+};
+
+ws.onerror = () => {
+  status.innerText = "WEBSOCKET ERROR";
+};
+</script>
+
+</body>
+</html>
